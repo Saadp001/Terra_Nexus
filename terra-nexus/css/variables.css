@@ -1,0 +1,108 @@
+/* =========================================
+   TERRA NEXUS — Design Tokens (CSS Custom Properties)
+   ========================================= */
+
+:root {
+  /* ---- Colors: Backgrounds ---- */
+  --bg-primary: #020408;
+  --bg-secondary: #060D18;
+  --bg-surface: rgba(8, 20, 40, 0.65);
+  --bg-card: rgba(10, 22, 45, 0.7);
+
+  /* ---- Colors: Accents ---- */
+  --accent-blue: #00D4FF;
+  --accent-teal: #00FFC8;
+  --accent-amber: #FFB347;
+  --accent-gold: #F5E6C8;
+  --accent-green: #00E676;
+  --accent-red: #FF4444;
+
+  /* ---- Colors: Text ---- */
+  --text-primary: #E8F4FD;
+  --text-secondary: #7BA3C4;
+  --text-muted: #3D6080;
+
+  /* ---- Colors: Borders & Glows ---- */
+  --border-subtle: rgba(0, 212, 255, 0.12);
+  --border-hover: rgba(0, 212, 255, 0.4);
+  --glow-blue: rgba(0, 212, 255, 0.25);
+  --glow-blue-strong: rgba(0, 212, 255, 0.5);
+
+  /* ---- Typography ---- */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Exo 2', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ---- Font Sizes ---- */
+  --fs-hero: clamp(2.2rem, 5vw, 4.5rem);
+  --fs-h2: clamp(1.5rem, 3vw, 2.2rem);
+  --fs-h3: clamp(1.1rem, 2vw, 1.5rem);
+  --fs-body: clamp(0.85rem, 1.1vw, 1rem);
+  --fs-small: clamp(0.7rem, 0.9vw, 0.8rem);
+  --fs-label: 0.7rem;
+  --fs-stat: clamp(1.8rem, 3.5vw, 3rem);
+
+  /* ---- Spacing (8px grid) ---- */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+  --space-2xl: 96px;
+  --space-3xl: 160px;
+
+  /* ---- Border Radius ---- */
+  --radius-card: 16px;
+  --radius-btn: 6px;
+  --radius-img: 12px;
+  --radius-tag: 4px;
+  --radius-circle: 50%;
+  --radius-input: 8px;
+
+  /* ---- Shadows ---- */
+  --shadow-card:
+    0 0 0 1px rgba(0, 212, 255, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 24px rgba(0, 212, 255, 0.06) inset;
+  --shadow-card-hover:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(0, 212, 255, 0.12);
+  --shadow-btn:
+    0 0 20px rgba(0, 212, 255, 0.4),
+    0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-btn-hover:
+    0 0 40px rgba(0, 212, 255, 0.7),
+    0 0 80px rgba(0, 212, 255, 0.3);
+  --shadow-text: 0 0 40px rgba(0, 212, 255, 0.3);
+
+  /* ---- Gradients ---- */
+  --gradient-nebula: radial-gradient(ellipse 60% 50% at 50% 30%,
+    rgba(0, 80, 180, 0.18) 0%,
+    rgba(0, 30, 80, 0.08) 50%,
+    transparent 100%);
+  --gradient-section-line: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 212, 255, 0.3) 30%,
+    rgba(0, 255, 200, 0.3) 70%,
+    transparent 100%);
+  --gradient-cta-btn: linear-gradient(135deg, #00D4FF 0%, #0096CC 100%);
+  --gradient-card: linear-gradient(145deg,
+    rgba(0, 212, 255, 0.05) 0%,
+    rgba(8, 20, 40, 0.65) 100%);
+
+  /* ---- Glassmorphism ---- */
+  --glass-bg: rgba(8, 20, 40, 0.65);
+  --glass-blur: blur(16px) saturate(180%);
+  --glass-heavy-bg: rgba(2, 8, 20, 0.85);
+  --glass-heavy-blur: blur(24px);
+
+  /* ---- Transitions ---- */
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 0.3s var(--ease-smooth);
+  --transition-medium: 0.4s var(--ease-smooth);
+  --transition-slow: 0.6s var(--ease-smooth);
+
+  /* ---- Layout ---- */
+  --max-width: 1280px;
+  --nav-height: 64px;
+}

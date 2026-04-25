@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERRA NEXUS - One Planet. One Chance. One Future.</title>
+  <meta name="description" content="TERRA NEXUS - An immersive web experience exploring Earth through space.">
+  <meta name="theme-color" content="#020408">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Exo+2:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader">
+    <div class="loader__ring">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" class="loader__ring-bg" />
+        <circle cx="50" cy="50" r="45" class="loader__ring-fill" />
+      </svg>
+    </div>
+    <div class="loader__text">TERRA NEXUS</div>
+    <div class="loader__bar">
+      <div class="loader__bar-fill"></div>
+    </div>
+    <div class="loader__status">Initializing orbital systems...</div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="navbar__logo">
+      <div class="navbar__logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(23)" />
+          <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <span class="navbar__logo-text">TERRA NEXUS</span>
+    </a>
+    <div class="navbar__links">
+      <a href="#hero" class="navbar__link active" data-scroll-to="#hero">Home</a>
+      <a href="#facts" class="navbar__link" data-scroll-to="#facts">Earth In Danger</a>
+      <a href="#missions" class="navbar__link" data-scroll-to="#missions">Solutions</a>
+      <a href="#cta" class="navbar__link" data-scroll-to="#cta">Take Action</a>
+      <a href="#about" class="navbar__link" data-scroll-to="#about">About</a>
+    </div>
+    <a href="#cta" class="navbar__cta-btn">JOIN MISSION</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <canvas id="stars-canvas" class="hero__stars-canvas"></canvas>
+    <div class="hero__nebula"></div>
+    <div class="hero__scanlines"></div>
+
+    <!-- Subtle light streaks -->
+    <div class="hero__light-streaks">
+      <div class="light-streak streak-1"></div>
+      <div class="light-streak streak-2"></div>
+      <div class="light-streak streak-3"></div>
+    </div>
+
+    <div class="hero__content">
+      <span class="eyebrow-tag">OUR ONLY HOME</span>
+      <h1 class="hero__headline" id="hero-title">
+        <div class="headline-line headline-line--1">
+          <span class="text-reveal">ONE PLANET.</span>
+        </div>
+        <div class="headline-line headline-line--2">
+          <span class="text-reveal">ONE CHANCE.</span>
+        </div>
+        <div class="headline-line headline-line--3">
+          <span class="text-reveal text-glow" data-text="ONE FUTURE.">ONE FUTURE.</span>
+        </div>
+      </h1>
+      <p class="hero__sub">
+        Explore Earth, understand its challenges,<br>and join the movement to build a better tomorrow.
+      </p>
+      <div class="hero__cta-row">
+        <button class="btn-primary" data-scroll-to="#dashboard" id="btn-explore">
+          EXPLORE EARTH
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <button class="btn-secondary" data-scroll-to="#facts" id="btn-learn">LEARN MORE</button>
+      </div>
+    </div>
+
+    <div class="hero__earth-wrapper">
+      <video id="earth-video" src="assests/videos/earth_rotation.mp4" autoplay muted loop playsinline></video>
+      <div class="hero__orbit-ring hero__orbit-ring--1"></div>
+      <div class="hero__orbit-ring hero__orbit-ring--2"></div>
+      <div class="hero__video-overlay"></div>
+    </div>
+
+    <div class="hero__stats-panel">
+      <div class="hero__stat-card">
+        <div class="hero__stat-label">POPULATION</div>
+        <div class="hero__stat-value"><span class="hero__stat-icon">&#x1F465;</span> 8.09B</div>
+      </div>
+      <div class="hero__stat-card">
+        <div class="hero__stat-label">OXYGEN LEVEL</div>
+        <div class="hero__stat-value"><span class="hero__stat-icon">&#x1F33F;</span> 20.9%</div>
+      </div>
+      <div class="hero__stat-card">
+        <div class="hero__stat-label">WATER COVER</div>
+        <div class="hero__stat-value"><span class="hero__stat-icon">&#x1F4A7;</span> 71%</div>
+      </div>
+      <div class="hero__stat-card">
+        <div class="hero__stat-label">AVG TEMP</div>
+        <div class="hero__stat-value"><span class="hero__stat-icon">&#x1F321;</span> 15.1 C</div>
+      </div>
+    </div>
+
+    <div class="hero__bottom-bar">
+      <div class="hero__scroll-hint">
+        <svg width="20" height="30" viewBox="0 0 20 30" fill="none">
+          <rect x="1" y="1" width="18" height="28" rx="9" stroke="rgba(0,212,255,0.4)" stroke-width="1.5" />
+          <circle cx="10" cy="10" r="2" fill="#00D4FF" class="scroll-wheel" />
+        </svg>
+        <span>SCROLL TO EXPLORE</span>
+      </div>
+      <div class="hero__orbit-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="5" r="2" fill="#00D4FF" />
+        </svg>
+        <span>ORBIT VIEW</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard">
+    <div class="dashboard__header">
+      <div class="dashboard__header-line"></div>
+      <span class="dashboard__header-label">ZOOM IN TO EXPLORE</span>
+      <div class="dashboard__header-line"></div>
+    </div>
+    <div class="dashboard__grid">
+      <div class="dashboard__left glass-card">
+        <div class="dashboard__left-header">
+          <h3>LIVE EARTH VIEW</h3>
+          <span class="live-badge">&#9679; LIVE</span>
+        </div>
+        <div class="dashboard__location">
+          <div class="dashboard__location-pin">&#x1F4CD; New Delhi, India</div>
+          <div class="dashboard__coords">28.6139 N, 77.2090 E</div>
+        </div>
+        <div class="dashboard__info-cards">
+          <div class="dashboard__info-item">
+            <div class="dashboard__info-icon">&#x1F32C;</div>
+            <div>
+              <div class="dashboard__info-label">AIR QUALITY</div>
+              <div class="dashboard__info-value dashboard__info-value--green">Good</div>
+              <div class="dashboard__info-sub">AQI 42</div>
+            </div>
+          </div>
+          <div class="dashboard__info-item">
+            <div class="dashboard__info-icon">&#x1F697;</div>
+            <div>
+              <div class="dashboard__info-label">TRAFFIC STATUS</div>
+              <div class="dashboard__info-value dashboard__info-value--amber">Moderate</div>
+              <div class="dashboard__info-sub">35% Congested</div>
+            </div>
+          </div>
+          <div class="dashboard__info-item">
+            <div class="dashboard__info-icon">&#x2600;</div>
+            <div>
+              <div class="dashboard__info-label">WEATHER</div>
+              <div class="dashboard__info-value">28 C</div>
+              <div class="dashboard__info-sub">Clear Sky</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-secondary dashboard__report-btn">VIEW FULL REPORT &#x2192;</button>
+      </div>
+
+      <div class="dashboard__center glass-card">
+        <div class="dashboard__search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3D6080" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <input type="text" placeholder="Search location..." class="dashboard__search-input" id="map-search"
+            autocomplete="off" />
+          <div id="search-autocomplete" class="autocomplete-dropdown hidden"></div>
+        </div>
+        <div id="map-container" class="dashboard__map"></div>
+        <div class="dashboard__map-controls">
+          <button class="dashboard__map-btn active" id="btn-map-view">MAP VIEW</button>
+          <button class="dashboard__map-btn" id="btn-satellite-view">SATELLITE VIEW</button>
+        </div>
+      </div>
+
+      <div class="dashboard__right">
+        <!-- Global Climate Impact Card -->
+        <div class="dashboard__stat-card glass-card">
+          <div class="dashboard__stat-header">GLOBAL CLIMATE IMPACT</div>
+          <div class="dashboard__fleet-row">
+            <div class="dashboard__donut-wrapper">
+              <svg viewBox="0 0 120 120" class="dashboard__donut">
+                <circle cx="60" cy="60" r="50" stroke="rgba(255,68,68,0.1)" stroke-width="10" fill="none" />
+                <circle cx="60" cy="60" r="50" stroke="#FF4444" stroke-width="10" fill="none" stroke-dasharray="235 79"
+                  stroke-linecap="round" class="donut-fill" />
+              </svg>
+              <div class="dashboard__donut-label" style="color: #FF4444; font-size: 1.1rem; font-weight: 700;">+1.1°C</div>
+            </div>
+            <div class="dashboard__fleet-legend">
+              <div class="dashboard__legend-item"><span class="dashboard__legend-dot" style="background:#FF4444"></span>
+                Temp Rise</div>
+              <div class="dashboard__legend-item"><span class="dashboard__legend-dot" style="background:#00D4FF"></span>
+                CO2: 421 ppm</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forest Loss Card -->
+        <div class="dashboard__stat-card glass-card">
+          <div class="dashboard__stat-header">FOREST LOSS</div>
+          <div class="dashboard__stat-big" style="color: #FFB347">10M+
+            <span class="dashboard__stat-change" style="color: #FFB347; background: rgba(255, 179, 71, 0.1)">ha/year</span>
+          </div>
+          <div class="dashboard__bar-chart" style="margin-top: 15px">
+            <div class="dashboard__bar" style="--h:40%;--color:rgba(255, 179, 71, 0.4)"></div>
+            <div class="dashboard__bar" style="--h:50%;--color:rgba(255, 179, 71, 0.5)"></div>
+            <div class="dashboard__bar" style="--h:65%;--color:rgba(255, 179, 71, 0.7)"></div>
+            <div class="dashboard__bar" style="--h:80%;--color:#FFB347"></div>
+            <div class="dashboard__bar" style="--h:90%;--color:#FFB347"></div>
+            <div class="dashboard__bar" style="--h:100%;--color:#FF4444"></div>
+          </div>
+        </div>
+
+        <!-- Ocean Plastic Crisis Card -->
+        <div class="dashboard__stat-card glass-card">
+          <div class="dashboard__stat-header">OCEAN PLASTIC CRISIS</div>
+          <div class="dashboard__stat-big" style="color: var(--accent-blue)">8M+
+            <span class="dashboard__stat-change" style="color: var(--accent-blue); background: rgba(0, 212, 255, 0.1)">tons/year</span>
+          </div>
+          <div style="height: 6px; background: rgba(0, 212, 255, 0.1); border-radius: 3px; margin-top: 15px; overflow: hidden; position: relative;">
+            <div style="position: absolute; left: 0; top: 0; height: 100%; width: 75%; background: var(--accent-blue); border-radius: 3px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EARTH IN DANGER -->
+  <section id="facts" style="position:relative">
+    <canvas id="danger-particles" style="position:absolute; inset:0; z-index:0; pointer-events:none;"></canvas>
+    <div class="facts__inner" style="position:relative; z-index:1;">
+      <div class="facts__section-line facts__section-line--red"></div>
+      <span class="eyebrow-tag eyebrow-tag--red" style="margin-bottom:12px; display:inline-block">EARTH IN DANGER</span>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin-bottom: 40px; text-transform:none">Our
+        planet is beautiful,<br>but urgent action is needed now.</h2>
+
+      <div class="danger-grid">
+        <article class="danger-card tilt-card">
+          <div class="danger-card__pulse"></div>
+          <div class="danger-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2v20M17 5l-5-3-5 3M17 19l-5 3-5-3" />
+            </svg>
+          </div>
+          <div class="danger-card__content">
+            <h3 class="danger-card__title">Climate Change</h3>
+            <p class="danger-card__desc">Rising global temperatures are causing heatwaves, floods, and devastating
+              storms.</p>
+            <div class="danger-card__stat"><span class="danger-card__stat-num">+1.1°C</span> Warming</div>
+            <div class="danger-card__meter-track">
+              <div class="danger-card__meter-fill" style="width: 80%"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="danger-card tilt-card">
+          <div class="danger-card__pulse"></div>
+          <div class="danger-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22v-8M8 14A4 4 0 0 1 12 6a4 4 0 0 1 4 8" />
+            </svg>
+          </div>
+          <div class="danger-card__content">
+            <h3 class="danger-card__title">Deforestation</h3>
+            <p class="danger-card__desc">Forests are disappearing rapidly, destroying critical wildlife habitats
+              globally.</p>
+            <div class="danger-card__stat"><span class="danger-card__stat-num">10M</span> Hectares Lost/Yr</div>
+            <div class="danger-card__meter-track">
+              <div class="danger-card__meter-fill" style="width: 75%"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="danger-card tilt-card">
+          <div class="danger-card__pulse"></div>
+          <div class="danger-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 19V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12M9 14v5M15 14v5" />
+            </svg>
+          </div>
+          <div class="danger-card__content">
+            <h3 class="danger-card__title">Plastic Pollution</h3>
+            <p class="danger-card__desc">Our oceans and land are filled with waste, putting marine life at severe risk.
+            </p>
+            <div class="danger-card__stat"><span class="danger-card__stat-num">8M</span> Tons to Oceans</div>
+            <div class="danger-card__meter-track">
+              <div class="danger-card__meter-fill" style="width: 90%"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="danger-card tilt-card">
+          <div class="danger-card__pulse"></div>
+          <div class="danger-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4l3 3" />
+            </svg>
+          </div>
+          <div class="danger-card__content">
+            <h3 class="danger-card__title">Air Pollution</h3>
+            <p class="danger-card__desc">Harmful emissions affect health, making many major cities unsafe to breathe.
+            </p>
+            <div class="danger-card__stat"><span class="danger-card__stat-num">7M</span> Deaths/Yr</div>
+            <div class="danger-card__meter-track">
+              <div class="danger-card__meter-fill" style="width: 85%"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="danger-card tilt-card">
+          <div class="danger-card__pulse"></div>
+          <div class="danger-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+          </div>
+          <div class="danger-card__content">
+            <h3 class="danger-card__title">Water Crisis</h3>
+            <p class="danger-card__desc">Millions lack clean drinking water as global water stress continues to
+              increase.</p>
+            <div class="danger-card__stat"><span class="danger-card__stat-num">2B</span> Lack Clean Water</div>
+            <div class="danger-card__meter-track">
+              <div class="danger-card__meter-fill" style="width: 70%"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="danger-card tilt-card">
+          <div class="danger-card__pulse"></div>
+          <div class="danger-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            </svg>
+          </div>
+          <div class="danger-card__content">
+            <h3 class="danger-card__title">Wildlife Loss</h3>
+            <p class="danger-card__desc">Thousands of species are disappearing rapidly due to extreme habitat
+              destruction.</p>
+            <div class="danger-card__stat"><span class="danger-card__stat-num">68%</span> Decline since 1970</div>
+            <div class="danger-card__meter-track">
+              <div class="danger-card__meter-fill" style="width: 95%"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTECT OUR EARTH -->
+  <section id="missions">
+    <div class="missions__inner">
+      <div class="facts__section-line facts__section-line--cyan"></div>
+      <span class="eyebrow-tag eyebrow-tag--cyan" style="margin-bottom:12px; display:inline-block">SOLUTIONS</span>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin-bottom: 40px; text-transform:none">Small
+        actions today can create a better tomorrow.</h2>
+
+      <div class="solution-grid">
+        <a href="https://www.iea.org/energy-system/renewables/solar-pv" target="_blank" rel="noopener noreferrer" class="solution-flip-container" id="solution-solar">
+          <article class="solution-card">
+            <div class="solution-card__front">
+              <div class="solution-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
+                  <circle cx="12" cy="12" r="5" />
+                  <path
+                    d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                </svg></div>
+              <h3 class="solution-card__title">Solar Energy</h3>
+            </div>
+            <div class="solution-card__back">
+              <p class="solution-card__desc">Transition to solar, wind, and renewable power to cut carbon emissions.</p>
+              <span class="solution-card__action">TAKE ACTION <svg class="solution-card__ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>
+            </div>
+          </article>
+        </a>
+
+        <a href="https://www.trilliontreecampaign.org/" target="_blank" rel="noopener noreferrer" class="solution-flip-container" id="solution-trees">
+          <article class="solution-card">
+            <div class="solution-card__front">
+              <div class="solution-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
+                  <path d="M12 22v-8M8 14A4 4 0 0 1 12 6a4 4 0 0 1 4 8" />
+                </svg></div>
+              <h3 class="solution-card__title">Plant Trees</h3>
+            </div>
+            <div class="solution-card__back">
+              <p class="solution-card__desc">Restore critical forests and biodiversity to naturally filter our air.</p>
+              <span class="solution-card__action">TAKE ACTION <svg class="solution-card__ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>
+            </div>
+          </article>
+        </a>
+
+        <a href="https://www.epa.gov/recycle" target="_blank" rel="noopener noreferrer" class="solution-flip-container" id="solution-recycle">
+          <article class="solution-card">
+            <div class="solution-card__front">
+              <div class="solution-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                </svg></div>
+              <h3 class="solution-card__title">Recycle Waste</h3>
+            </div>
+            <div class="solution-card__back">
+              <p class="solution-card__desc">Prioritize reuse and recycling to establish cleaner, waste-free oceans.</p>
+              <span class="solution-card__action">TAKE ACTION <svg class="solution-card__ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>
+            </div>
+          </article>
+        </a>
+
+        <a href="https://www.unwater.org/water-facts/scarcity" target="_blank" rel="noopener noreferrer" class="solution-flip-container" id="solution-water">
+          <article class="solution-card">
+            <div class="solution-card__front">
+              <div class="solution-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg></div>
+              <h3 class="solution-card__title">Save Water</h3>
+            </div>
+            <div class="solution-card__back">
+              <p class="solution-card__desc">Encourage smart usage and advanced conservation to protect our reserves.
+              </p>
+              <span class="solution-card__action">TAKE ACTION <svg class="solution-card__ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>
+            </div>
+          </article>
+        </a>
+
+        <a href="https://www.un.org/sustainabledevelopment/cities/" target="_blank" rel="noopener noreferrer" class="solution-flip-container" id="solution-transport">
+          <article class="solution-card">
+            <div class="solution-card__front">
+              <div class="solution-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
+                  <rect x="3" y="11" width="18" height="10" rx="2" />
+                  <circle cx="7" cy="21" r="2" />
+                  <circle cx="17" cy="21" r="2" />
+                  <path d="M14 11V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4" />
+                </svg></div>
+              <h3 class="solution-card__title">Public Transport</h3>
+            </div>
+            <div class="solution-card__back">
+              <p class="solution-card__desc">Adopt EVs, cycling, and public transport to significantly reduce exhaust.
+              </p>
+              <span class="solution-card__action">TAKE ACTION <svg class="solution-card__ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>
+            </div>
+          </article>
+        </a>
+
+        <a href="https://www.unep.org/" target="_blank" rel="noopener noreferrer" class="solution-flip-container" id="solution-greentech">
+          <article class="solution-card">
+            <div class="solution-card__front">
+              <div class="solution-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg></div>
+              <h3 class="solution-card__title">Green Technology</h3>
+            </div>
+            <div class="solution-card__back">
+              <p class="solution-card__desc">Invest in bleeding-edge technology to actively solve environmental
+                problems.</p>
+              <span class="solution-card__action">TAKE ACTION <svg class="solution-card__ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>
+            </div>
+          </article>
+        </a>
+      </div>
+
+      <!-- Impact Stats Row -->
+      <div class="impact-stats-row">
+        <div class="impact-stat">
+          <div class="impact-stat__num">1 Tree = <span class="counter" data-target="22">0</span>kg</div>
+          <div class="impact-stat__label">CO2 Absorbed / Year</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-stat__num"><span class="counter" data-target="95">0</span>%</div>
+          <div class="impact-stat__label">Energy saved by recycling Al</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-stat__num"><span class="counter" data-target="300">0</span>+</div>
+          <div class="impact-stat__label">Solar Power growth %</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-stat__num"><span class="counter" data-target="50">0</span>%</div>
+          <div class="impact-stat__label">EV emission reduction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta__bg-mesh"></div>
+    <div class="cta__earth-outline"></div>
+    <div class="cta__content-wrapper">
+      <div class="cta__text-side">
+        <span class="eyebrow-tag eyebrow-tag--amber">THE FUTURE IS IN OUR HANDS</span>
+        <h2>Let's protect the only home we have.</h2>
+      </div>
+      <div class="cta__action-side">
+        <a href="https://www.un.org/en/actnow" target="_blank" rel="noopener noreferrer"
+          class="btn-primary btn-primary--large">
+          TAKE ACTION NOW
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="cta__visual">
+      <div class="cta__earth-glow"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about__inner">
+      <div class="facts__section-line facts__section-line--cyan"></div>
+      <span class="eyebrow-tag eyebrow-tag--cyan" style="margin-bottom:12px; display:inline-block">ABOUT US</span>
+      <h2 class="about__title">About Terra Nexus</h2>
+      <p class="about__subtitle">Technology can inspire action and protect our planet.</p>
+
+      <div class="about__content-grid">
+        <div class="about__text-block glass-card">
+          <p class="about__desc">Terra Nexus is an interactive awareness platform designed to combine modern web technology with environmental responsibility.</p>
+          <p class="about__desc">It helps users explore Earth through immersive visuals, understand major global threats, discover practical sustainable solutions, and take action through trusted resources.</p>
+          <div class="about__mission">
+            <span class="about__mission-label">OUR MISSION</span>
+            <span class="about__mission-text">One Planet. One Chance. One Future.</span>
+          </div>
+        </div>
+
+        <div class="about__features-grid">
+          <div class="about__feature glass-card">
+            <div class="about__feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(23)"/></svg>
+            </div>
+            <h4 class="about__feature-title">Interactive Earth</h4>
+            <p class="about__feature-desc">Immersive 3D Earth visualization with live orbital view</p>
+          </div>
+
+          <div class="about__feature glass-card">
+            <div class="about__feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <h4 class="about__feature-title">Live Dashboard</h4>
+            <p class="about__feature-desc">Real-time insights with weather, air quality & maps</p>
+          </div>
+
+          <div class="about__feature glass-card">
+            <div class="about__feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5l-5-3-5 3M17 19l-5 3-5-3"/></svg>
+            </div>
+            <h4 class="about__feature-title">Threat Awareness</h4>
+            <p class="about__feature-desc">Data-driven insights into climate and environmental dangers</p>
+          </div>
+
+          <div class="about__feature glass-card">
+            <div class="about__feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
+            </div>
+            <h4 class="about__feature-title">Smart Solutions</h4>
+            <p class="about__feature-desc">Actionable sustainability pathways with real resources</p>
+          </div>
+
+          <div class="about__feature glass-card">
+            <div class="about__feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h4 class="about__feature-title">Action Resources</h4>
+            <p class="about__feature-desc">Direct links to global organizations driving change</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about__competition-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Built for Web Technology Competition 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer__inner">
+      <div class="footer__col footer__brand">
+        <div class="footer__logo-row">
+          <div class="footer__logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(23)"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <span class="footer__brand-name">TERRA NEXUS</span>
+        </div>
+        <span class="footer__tagline">Exploring the cosmos. Protecting the home.</span>
+        <div class="footer__socials">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="mailto:contact@terranexus.earth" class="footer__social-link" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__col footer__links-col">
+        <h4 class="footer__col-title">Quick Links</h4>
+        <nav class="footer__nav">
+          <a href="#hero" class="footer__nav-link" data-scroll-to="#hero">Home</a>
+          <a href="#facts" class="footer__nav-link" data-scroll-to="#facts">Earth In Danger</a>
+          <a href="#missions" class="footer__nav-link" data-scroll-to="#missions">Solutions</a>
+          <a href="#cta" class="footer__nav-link" data-scroll-to="#cta">Take Action</a>
+          <a href="#about" class="footer__nav-link" data-scroll-to="#about">About</a>
+        </nav>
+      </div>
+
+      <div class="footer__col footer__tech-col">
+        <h4 class="footer__col-title">Powered By</h4>
+        <div class="footer__tech-tags">
+          <span class="footer__tech-tag">HTML</span>
+          <span class="footer__tech-tag">CSS</span>
+          <span class="footer__tech-tag">JavaScript</span>
+          <span class="footer__tech-tag">GSAP</span>
+          <span class="footer__tech-tag">Leaflet</span>
+          <span class="footer__tech-tag">APIs</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2026 Terra Nexus &bull; Built for Earth</p>
+    </div>
+  </footer>
+
+  <!-- FULL REPORT MODAL -->
+  <div id="report-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-content glass-card">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <div class="modal-header">
+        <h2 id="modal-city">City Name</h2>
+        <span class="modal-coords" id="modal-coords">0.0000 N, 0.0000 E</span>
+      </div>
+      <div class="modal-grid">
+        <div class="modal-stat">
+          <span class="modal-stat-label">WEATHER</span>
+          <span class="modal-stat-val" id="modal-weather">--</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">TEMP</span>
+          <span class="modal-stat-val" id="modal-temp">--</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">FEELS LIKE</span>
+          <span class="modal-stat-val" id="modal-feels">--</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">HUMIDITY</span>
+          <span class="modal-stat-val" id="modal-humidity">--</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">WIND SPEED</span>
+          <span class="modal-stat-val" id="modal-wind">--</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">AIR QUALITY</span>
+          <span class="modal-stat-val" id="modal-aqi">--</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">SUNRISE</span>
+          <span class="modal-stat-val" id="modal-sunrise">--</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">SUNSET</span>
+          <span class="modal-stat-val" id="modal-sunset">--</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">POPULATION (EST)</span>
+          <span class="modal-stat-val" id="modal-population">--</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">TRAFFIC</span>
+          <span class="modal-stat-val" id="modal-traffic">--</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+
+</html>
